@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bmc-platform-backend"
+version = "0.1.0"
+description = "BMC Intelligence Platform - Backend API with narrative ingestion, graph-based role modeling, and forecasting"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "BMC Platform Contributors"}
+]
+keywords = ["bmc", "business-model-canvas", "rag", "neo4j", "fastapi"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+dependencies = [
+    "fastapi==0.115.0",
+    "uvicorn[standard]==0.30.6",
+    "pydantic==2.9.2",
+    "pydantic-settings==2.5.2",
+    "sqlalchemy==2.0.35",
+    "psycopg[binary]==3.2.3",
+    "alembic==1.13.3",
+    "anthropic==0.39.0",
+    "chromadb==0.5.5",
+    "neo4j==5.24.0",
+    "statsmodels==0.14.4",
+    "pandas==2.2.3",
+    "numpy==1.26.4",
+    "python-multipart==0.0.12",
+    "httpx==0.27.2",
+    "tenacity==9.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/dah512/edmhs-technical-demo"
+Repository = "https://github.com/dah512/edmhs-technical-demo.git"
+Issues = "https://github.com/dah512/edmhs-technical-demo/issues"
+Documentation = "https://github.com/dah512/edmhs-technical-demo#readme"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0",
+    "ruff>=0.1.0",
+]
+
+[tool.setuptools]
+packages = ["app"]
+
+[tool.setuptools.package-data]
+app = ["py.typed"]
